@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001--create-table-products.yaml
+  - include:
+      file: db/changelog/001--fill-table-products-subscriptions.yaml
