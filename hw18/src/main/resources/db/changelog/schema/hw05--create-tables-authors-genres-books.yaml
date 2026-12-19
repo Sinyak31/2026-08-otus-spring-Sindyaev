@@ -1,0 +1,104 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-authors
+      author: a.sindyaev
+      changes:
+        - createTable:
+            tableName: authors
+            remarks: Create table authors
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  remarks: ''
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: full_name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create-table-books
+      author: a.sindyaev
+      changes:
+        - createTable:
+            tableName: books
+            remarks: Create table books
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  remarks: ''
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author_id
+                  type: bigserial
+                  constraints:
+                    foreignKeyName: book_author_id_author_id
+                    referencedTableName: authors
+                    referencedColumnNames: id
+                    deleteCascade: true
+
+  - changeSet:
+      id: create-table-genres
+      author: a.sindyaev
+      changes:
+        - createTable:
+            tableName: genres
+            remarks: Create table genres
+            columns:
+              - column:
+                  name: id
+                  type: bigserial
+                  remarks: ''
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+  - changeSet:
+      id: create-table-books_genres
+      author: a.sindyaev
+      changes:
+        - createTable:
+            tableName: books_genres
+            columns:
+              - column:
+                  name: book_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_books_genres__book_id
+                    referencedTableName: books
+                    referencedColumnNames: id
+                    deleteCascade: true
+              - column:
+                  name: genre_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_books_genres__genre_id
+                    referencedTableName: genres
+                    referencedColumnNames: id
+                    deleteCascade: true
+        - addPrimaryKey:
+            tableName: books_genres
+            columnNames: book_id, genre_id

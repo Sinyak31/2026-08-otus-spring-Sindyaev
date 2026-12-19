@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - include:
+      file: schema/hw05--create-tables-authors-genres-books.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: data/hw-05--001-fill-authors-genres-books.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: schema/hw06--create-table-comments.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: data/hw-06--001-fill-comments-to-books.yaml
+      relativeToChangelogFile: true
